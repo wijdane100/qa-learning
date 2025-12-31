@@ -1,0 +1,41 @@
+Cas de test 1 — Login correct
+
+Précondition : utilisateur sur la page de login
+Étapes :
+
+Saisir un nom d’utilisateur valide
+
+Saisir un mot de passe valide
+
+Cliquer sur “Se connecter”
+Résultat attendu : utilisateur connecté et redirigé vers l’accueil
+
+Cas de test 2 — Login incorrect
+
+Précondition : utilisateur sur la page de login
+Étapes :
+
+Saisir un nom d’utilisateur incorrect
+
+Saisir un mot de passe incorrect
+
+Cliquer sur “Se connecter”
+Résultat attendu : message d’erreur et reste sur la page login
+
+Cas de test 3 — Champs vides
+
+Précondition : utilisateur sur la page de login
+Étapes : laisser les champs vides et cliquer sur “Se connecter”
+Résultat attendu : message indiquant que les champs sont obligatoires
+
+Cas de test 4 — Mot de passe incorrect
+
+Précondition : utilisateur sur la page de login
+Étapes : nom d’utilisateur correct + mot de passe incorrect
+Résultat attendu : message d’erreur “Mot de passe incorrect”
+
+Cas de test 5 — Email mal formaté
+
+Précondition : utilisateur sur la page login
+Étapes : saisir un nom d’utilisateur non valide (ex : “test@”) et mot de passe valide
+Résultat attendu : message d’erreur “Email invalide”
