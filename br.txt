@@ -1,0 +1,6 @@
+t as pas ça:
+Créer une fonction helper pour ajouter un produit au panier afin de réutiliser le code dans d’autres tests
+
+Vérifier le prix et la quantité pour tester le total
+
+Ajouter tests négatifs : ajouter un produit non disponible, quantité trop élevée, etc.
