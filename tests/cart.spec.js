@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const { addProductToCart, verifyPrice } = require('./helpers/cart.helper');
+const { addProductToCart, verifyPrice, modifyQte } = require('./helpers/cart.helper');
 
 test.describe('Tests du panier Demo Web Shop', () => {
 
@@ -20,6 +20,13 @@ test.describe('Tests du panier Demo Web Shop', () => {
 
     //Vérifier le prix total du produit
     await verifyPrice(page, "14.1-inch Laptop", 1, 1590);
+  });
+
+  test('Modifier qte produit dans panier', async ({ page }) => {
+    await modifyQte(page, "14.1-inch Laptop", 10);   
+    //Vérifier le prix total du produit
+    await verifyPrice(page, "14.1-inch Laptop", 1, 1590);
+    
   });
 
 });

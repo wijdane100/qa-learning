@@ -11,6 +11,24 @@ const addToCartBtn = product.getByRole('button', { name: 'Add to cart' });
 await safeClick(addToCartBtn);
 };
 
+async function modifyQte(page, productName, qte) {
+    //Au début: panier vide. Il faut créer le produit
+    await addProductToCart(page, productName);
+    // Aller au panier
+    await page.click('a:has-text("Shopping cart")');
+    //Détecter la ligne du produit
+    const product = page
+    .locator('tr')
+    .filter({ hasText: productName });
+    //Détecter l'input de qté
+    const qteInput = await product.locator('input.qty-input');
+    //await qteInput.waitFor({ state: 'visible', timeout: 5000 });
+    await qteInput.fill(qte.toString());
+    //Stocker les modifs
+    await page.click('input[name="updatecart"]');
+
+};
+
 async function verifyPrice(page, productName, qteExpected, priceExpected) {
     const product = page
         .locator('tr')
@@ -31,4 +49,4 @@ async function verifyPrice(page, productName, qteExpected, priceExpected) {
     expect(total).toBeCloseTo(expectedTotal, 2); // tolérance 2 décimales
 }
 
-module.exports = { addProductToCart, verifyPrice };
+module.exports = { addProductToCart, verifyPrice, modifyQte };
